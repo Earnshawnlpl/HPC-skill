@@ -1,11 +1,22 @@
 ---
-name: gpu-resource-scheduling
-description: Reserve a shared GPU only for a ready tuning, profiling, calibration, or validation batch, wait for an available slot, and release it when device work ends.
+name: hpc-resource-scheduling
+description: Reserve, verify and release resources for a ready experiment batch as the internal scheduling stage dispatched by hpc-experiment-management. The bundled Linux NVIDIA GPU Pulse adapter supports conflict waiting, leases and recovery.
 ---
 
-# GPU 资源登记与排队
+# 实验资源登记与排队
 
-在共享 GPU 上执行调参、Profile、校准或验收时使用本 Skill。先在 CPU 上准备并核验输入、代码和批次清单。核验通过后才进入预约队列，登记目标 GPU、用途和预计时长，并取得设备执行租约。
+由主入口 `$hpc-experiment-management` 在实验批次准备就绪时调度。本子流程为共享 GPU 上的调参、Profile、获派校准或验收取得执行租约，当前附带脚本适配 Linux／NVIDIA 与 GPU Pulse。先在 CPU 上准备并核验输入、代码和批次清单，再登记目标 GPU、用途和预计时长。
+
+## 主控交接
+
+| 项目 | 要求 |
+|---|---|
+| 输入 | `task_id`、阶段、就绪批次及父版本、输入与代码证据、显式物理设备或允许设备集合、资源政策、预计时长及登记目录 |
+| 动作 | 核验批次、排队预约、在设备锁内复核租约及占用，执行获派回调，保存收据并释放本批资源 |
+| 验收 | 预约、物理设备与实际进程匹配，等待及派发可追溯，回调结束且结果落盘后完成释放 |
+| 返回 | `reservation_ref`、`device_binding`、`dispatch_receipts`、`release_receipt`、`queue_and_occupancy_costs`、`unresolved`、`suggested_next_action` |
+
+完成后返回主控，由主控处理实验结果和下一批次。需要其他资源或调度后端时，主控先核实对应适配器及其能力，再派发本阶段。
 
 ## 登记规则
 
@@ -19,11 +30,11 @@ description: Reserve a shared GPU only for a ready tuning, profiling, calibratio
 
 ## 推荐入口
 
-在执行服务器上完成实验自己的 CPU 准备阶段后，再运行下方命令。设置 GPU Pulse 时传入日历地址与快照中对应所选物理 UUID 的 GPU ID。`--` 后的程序读取已核验的批次，执行本次需要 GPU 的工作。[gpu_reservation.py](scripts/gpu_reservation.py)
+在执行服务器上完成实验自己的 CPU 准备阶段后，再运行下方命令。`HPC_EXPERIMENT_SKILL_ROOT` 为安装后主包的绝对路径。设置 GPU Pulse 时传入日历地址与快照中对应所选物理 UUID 的 GPU ID。`--` 后的程序读取已核验的批次，执行本次需要 GPU 的工作。执行入口位于主包的[gpu_reservation.py](../../scripts/gpu_reservation.py)。
 
 ```bash
 # 先完成 CPU 准备与核验，再将本批预计占卡秒数写入 GPU_BATCH_ESTIMATE_SECONDS。
-python gpu_reservation.py run \
+python "$HPC_EXPERIMENT_SKILL_ROOT/scripts/gpu_reservation.py" run \
   --gpu-uuid "$SELECTED_GPU_UUID" \
   --pulse-url "$GPU_PULSE_URL" \
   --pulse-gpu-id "$PULSE_GPU_ID" \

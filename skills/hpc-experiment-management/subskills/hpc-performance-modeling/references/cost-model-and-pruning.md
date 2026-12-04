@@ -10,7 +10,7 @@
 - 原始有限配置池、排除依据、搜索机会、独立确认对象、预先登记的接纳政策。
 - 产物、候选优先顺序、当前证据与待测部分，区分静态判断、预测和实测。
 
-[特化实现手册](../../kspecflow/subskills/kernel-branch-optimization/references/specialization-procedure.md)说明如何落实结构守卫和单核修改。改变实际代码后，重新核对工作图、合法池和环境，即使目标结构、函数名和父模型版本相同。
+将路线落实为具体源码、运行时守卫、合法配置池与完整调用。实际代码变化后，重新核对工作图、合法池和环境，并绑定本次版本证据。
 
 环境、构建路径与实际设备证据可使用[平台证据模板](platform-record.yaml)登记。
 
@@ -57,4 +57,4 @@
 
 ## 5. 交接与适用范围
 
-移交原有限配置池、预测、支持域、排序、未知项和可审计暂缓依据。独立剪枝研究由对应执行器消费其准入、审计和撤回记录。KSpecFlow的[实测调参流程](../../kspecflow/subskills/kernel-parameter-tuning/references/search-and-timing.md)对本版本合法池逐项实测；与它协作时以预测提出测量顺序，再用真实搜索及确认形成结果。验证后的机制与反例按[经验协议](../../kspecflow/subskills/kernel-experience-library/references/experience-protocol.md)记录。
+移交原有限配置池、预测、支持域、排序、未知项和可审计暂缓依据。接收方按所属实验协议执行真实搜索及确认；剪枝研究由相应执行器消费准入、审计和撤回记录。将选择结果、实际少测、失败及新增开销返回主控，按[公共记录](../../../references/experiment-records.md)关联到实验、模型及成本账本。验证后的机制与反例保留来源及适用范围，交给所属任务的经验库。

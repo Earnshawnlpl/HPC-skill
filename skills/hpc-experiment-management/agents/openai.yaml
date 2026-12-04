@@ -1,0 +1,4 @@
+interface:
+  display_name: "HPC实验管理"
+  short_description: "统一组织实验对照、性能建模与资源调度，连接实际收据、恢复和成本报告"
+  default_prompt: "使用 $hpc-experiment-management，根据任务组织实验分析、性能建模和设备调度，保存结果与成本。"

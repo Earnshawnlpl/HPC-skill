@@ -1,0 +1,6 @@
+interface:
+  display_name: "HPC实验资源登记与排队"
+  short_description: "为共享GPU任务登记短租约并按冲突自动排队等待"
+  default_prompt: "按 $hpc-experiment-management 的主控交接执行资源登记：核验就绪批次，为GPU任务登记短时预约，冲突时排队等待，结束后释放并返回审计收据。"
+policy:
+  allow_implicit_invocation: false

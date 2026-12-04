@@ -21,10 +21,8 @@ KSpecFlow 使用一个主模型统筹，可调用同一模型配置的 Researche
 | Skill | 使用场景 | 入口 |
 |---|---|---|
 | `kspecflow` | 经验驱动的核函数特化、逐版本调参、统一入口和独立验收 | [主 Skill](skills/kspecflow/SKILL.md) |
-| `gpu-resource-scheduling` | Linux／NVIDIA 共享 GPU 的预约、等待、设备核验和及时释放 | [资源调度](skills/gpu-resource-scheduling/SKILL.md) |
-| `adtuner-tuning-model` | ADTuner 数据采集、泛化性能模型训练及 strategy 0／2 验证 | [ADTuner 工作流](skills/adtuner-tuning-model/SKILL.md) |
-| `gpu-kernel-cost-model` | 分支执行图、硬件成本校准、预测与剪枝准入研究 | [成本建模](skills/gpu-kernel-cost-model/SKILL.md) |
-| `gpu-kernel-ablation-study` | 对照组、消融设计、性能与优化成本分析 | [消融研究](skills/gpu-kernel-ablation-study/SKILL.md) |
+| `hpc-experiment-management` | 实验对照与消融、性能建模、资源预约及完整成本 | [实验管理主控](skills/hpc-experiment-management/SKILL.md) |
+| `adtuner-tuning-model` | ADTuner数据采集、泛化性能模型训练及strategy 0／2验证 | [ADTuner工作流](skills/adtuner-tuning-model/SKILL.md) |
 
 ## 安装与调用
 
@@ -45,7 +43,7 @@ Copy-Item -Recurse -Force `
 
 > 使用 `$kspecflow` 继续【绝对任务目录】。
 
-专用工具按同样方式安装各自目录，并使用对应名称调用。
+实验管理按同样方式安装完整的 `skills/hpc-experiment-management`，使用 `$hpc-experiment-management` 管理实验协议、建模及设备批次。三个子流程随主包安装，按任务需要调度。流程图与记录方式见[实验管理README](skills/hpc-experiment-management/README.md)。ADTuner专用任务安装并调用 `adtuner-tuning-model`。
 
 ## 优化 Skill 合并
 
@@ -62,7 +60,19 @@ Copy-Item -Recurse -Force `
 | `gpu-kernel-experiment-execution` | [执行与恢复](skills/kspecflow/subskills/kernel-experiment-execution/SKILL.md) |
 | `gpu-kernel-evaluation` | [集成验收](skills/kspecflow/subskills/kernel-integration-validation/SKILL.md)与[结果分析](skills/kspecflow/subskills/kernel-results-analysis/SKILL.md) |
 
-Grouped GEMM 的结构与任务映射算例迁入[特化分支算例](skills/kspecflow/subskills/kernel-branch-optimization/references/grouped-gemm-case-study.md)，平台证据模板保存在[成本模型资料](skills/gpu-kernel-cost-model/references/platform-record.yaml)中。
+Grouped GEMM 的结构与任务映射算例迁入[特化分支算例](skills/kspecflow/subskills/kernel-branch-optimization/references/grouped-gemm-case-study.md)，平台证据模板保存在[性能建模资料](skills/hpc-experiment-management/subskills/hpc-performance-modeling/references/platform-record.yaml)中。
+
+## 实验工具合并
+
+三个原工具统一通过 `$hpc-experiment-management` 主入口使用。
+
+| 原入口 | 当前子流程 |
+|---|---|
+| `gpu-kernel-ablation-study` | [实验设计与分析](skills/hpc-experiment-management/subskills/hpc-experiment-analysis/SKILL.md) |
+| `gpu-kernel-cost-model` | [性能建模](skills/hpc-experiment-management/subskills/hpc-performance-modeling/SKILL.md) |
+| `gpu-resource-scheduling` | [资源调度](skills/hpc-experiment-management/subskills/hpc-resource-scheduling/SKILL.md) |
+
+预约程序位于 `skills/hpc-experiment-management/scripts/`，保留原命令、运行根和租约身份。调用方更新程序路径后继续关联原预约记录。
 
 ## 仓库结构
 
@@ -71,14 +81,14 @@ skills/
   kspecflow/
     SKILL.md
     subskills/
-    references/
     scripts/
     examples/
-    tests/
-  gpu-resource-scheduling/
+  hpc-experiment-management/
+    SKILL.md
+    subskills/
+    scripts/
+    references/
   adtuner-tuning-model/
-  gpu-kernel-cost-model/
-  gpu-kernel-ablation-study/
 ```
 
-新增 Skill 使用独立目录，名称与 `SKILL.md` 的 `name` 一致。可执行辅助程序、参考手册和平台模板分别置于对应 Skill 内。
+顶层目录对应主入口，内部子流程随所属主包携带。新Skill的目录名与 `SKILL.md` 的 `name` 一致；脚本、参考手册和模板置于对应Skill内。
