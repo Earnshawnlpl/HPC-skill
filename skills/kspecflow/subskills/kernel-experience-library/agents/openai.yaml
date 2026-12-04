@@ -1,0 +1,6 @@
+interface:
+  display_name: "核函数经验库"
+  short_description: "检索与沉淀有来源和反例的机制，跨负载、跨 kernel 验证迁移"
+  default_prompt: "仅在 $kspecflow 交接任务后执行内部 $kernel-experience-library 阶段，将检索、应用及经验发布材料返回主控。"
+policy:
+  allow_implicit_invocation: false

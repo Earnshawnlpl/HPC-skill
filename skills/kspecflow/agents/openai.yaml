@@ -1,0 +1,4 @@
+interface:
+  display_name: "KSpecFlow 核函数特化优化总控"
+  short_description: "单一主入口编排八个子流程，完成特化优化、逐版调参、统一入口和独立验收"
+  default_prompt: "使用 $kspecflow 作为唯一主入口，按固定流程调度内部子 Skill，完成核函数特化、逐版本调参、统一入口和独立验收。"

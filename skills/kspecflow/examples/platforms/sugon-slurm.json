@@ -1,0 +1,16 @@
+{
+  "execution": "slurm",
+  "backend": "hip",
+  "environment_policy": "architecture",
+  "compiler": "hipcc",
+  "poll_seconds": 10,
+  "wait": true,
+  "slurm": {
+    "partition": "hx1hdnormal01",
+    "account": "acfyhftd5d",
+    "gres": "dcu:1",
+    "cpus": 4,
+    "time": "00:15:00",
+    "modules": ["compiler/dtk/25.04.2"]
+  }
+}

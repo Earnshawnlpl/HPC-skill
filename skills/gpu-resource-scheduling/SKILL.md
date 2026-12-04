@@ -36,7 +36,7 @@ python gpu_reservation.py run \
   -- python -B run_task.py
 ```
 
-查询和人工释放使用 `status`、`acquire`、`heartbeat`、`release` 与 `cancel` 子命令。取消仍在等待的请求使用 `cancel`，释放已激活的租约使用 `release`。实际任务仍需设置 `SKOPA_GPU_UUID` 和 `CUDA_VISIBLE_DEVICES`，并通过现有 `GPUExecutionQueue` 获取设备执行租约。
+查询和人工释放使用 `status`、`acquire`、`heartbeat`、`release` 与 `cancel` 子命令。取消仍在等待的请求使用 `cancel`，释放已激活的租约使用 `release`。实际任务读取选中的物理 UUID；现有调用保留 `SKOPA_GPU_UUID` 和 `CUDA_VISIBLE_DEVICES` 接口，在项目设备锁内执行批次。
 
 阶段驱动按需接入 `check`，在设备锁内、提交实际回调前复核自己的预约、日历冲突和剩余时间。参数和返回语义见[接入指南](references/integration.md)。
 

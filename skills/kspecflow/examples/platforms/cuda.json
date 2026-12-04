@@ -1,0 +1,7 @@
+{
+  "execution": "local",
+  "backend": "cuda",
+  "environment_policy": "physical",
+  "compiler": "nvcc",
+  "compile_flags": ["-arch=native"]
+}

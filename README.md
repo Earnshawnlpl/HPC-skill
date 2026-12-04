@@ -1,62 +1,84 @@
 # HPC Skill
 
-面向高性能计算（HPC）场景的 Codex skills 合集。每个 skill 均以独立目录存放在 `skills/` 下，目录名与 `SKILL.md` 中的 `name` 保持一致。
+高性能计算工作流与工具集合。核函数代码优化从 **KSpecFlow** 主入口开始，按目标负载生成特化分支，完成逐版本调参、统一入口和独立验收。
+
+## 核函数优化
+
+[**KSpecFlow：经验驱动的核函数特化优化工作流**](skills/kspecflow/README.md)
 
 ```text
-HPC-skill/
-├── README.md
-└── skills/
-    ├── adtuner-tuning-model/
-    │   ├── SKILL.md
-    │   ├── profiles/
-    │   ├── references/
-    │   └── scripts/
-    └── <future-skill>/
-        └── SKILL.md
+$kspecflow
+  → 契约、平台、负载与基线
+  → 经验检索、特化分支、审查、逐版本调参与复测
+  → 统一分派入口、最终调参、独立验收
+  → 性能、经验与成本报告
 ```
 
-## Skills
+KSpecFlow 使用一个主模型统筹，可调用同一模型配置的 Researcher、Analyst、Optimizer、Reviewer。主 Skill 自动调度八个内部子流程，运行状态和证据由 Python 控制器保存。详细流程图、算例和使用方式见[KSpecFlow README](skills/kspecflow/README.md)。
 
-### adtuner-tuning-model
+## Skill 目录
 
-根据任意 ADTuner `config.yaml` 构造同结构的多负载训练数据，完成性能数据采集、泛化性能模型训练，并通过 ADTuner `runner_strategy` 0/2 验证模型引导的调优效果。
+| Skill | 使用场景 | 入口 |
+|---|---|---|
+| `kspecflow` | 经验驱动的核函数特化、逐版本调参、统一入口和独立验收 | [主 Skill](skills/kspecflow/SKILL.md) |
+| `gpu-resource-scheduling` | Linux／NVIDIA 共享 GPU 的预约、等待、设备核验和及时释放 | [资源调度](skills/gpu-resource-scheduling/SKILL.md) |
+| `adtuner-tuning-model` | ADTuner 数据采集、泛化性能模型训练及 strategy 0／2 验证 | [ADTuner 工作流](skills/adtuner-tuning-model/SKILL.md) |
+| `gpu-kernel-cost-model` | 分支执行图、硬件成本校准、预测与剪枝准入研究 | [成本建模](skills/gpu-kernel-cost-model/SKILL.md) |
+| `gpu-kernel-ablation-study` | 对照组、消融设计、性能与优化成本分析 | [消融研究](skills/gpu-kernel-ablation-study/SKILL.md) |
 
-主要内容：
+## 安装与调用
 
-- `skills/adtuner-tuning-model/SKILL.md`：完整工作流与检查清单
-- `skills/adtuner-tuning-model/scripts/`：配置探测、数据集生成、模型评估和调优验证脚本
-- `skills/adtuner-tuning-model/profiles/`：集群环境配置模板及 MT3000、曙光 8000 示例
-- `skills/adtuner-tuning-model/references/`：ADTuner 侧采集变体和常见问题说明
-
-## 安装到 Codex
-
-将 skill 目录复制到 Codex skills 目录：
+把完整的 `skills/kspecflow` 目录安装为宿主的 `kspecflow` Skill，内部子流程随主入口一起携带。
 
 ```powershell
 git clone https://github.com/Earnshawnlpl/HPC-skill.git
 Copy-Item -Recurse -Force `
-  .\HPC-skill\skills\adtuner-tuning-model `
-  "$HOME\.codex\skills\adtuner-tuning-model"
+  .\HPC-skill\skills\kspecflow `
+  "$HOME\.codex\skills\kspecflow"
 ```
 
-重启 Codex 或新建会话后即可使用 `adtuner-tuning-model`。
+启动任务：
 
-## 添加新 skill
+> 使用 `$kspecflow` 优化这个算子。源码位于【路径】，契约及参考实现位于【路径】，目标平台为【设备及工具链】，工作目录为【绝对路径】。完成特化优化、逐版本调参、统一入口、独立验收和成本报告。
 
-在 `skills/` 下创建新的同级目录，并确保至少包含有效的 `SKILL.md`：
+恢复任务：
+
+> 使用 `$kspecflow` 继续【绝对任务目录】。
+
+专用工具按同样方式安装各自目录，并使用对应名称调用。
+
+## 优化 Skill 合并
+
+原有八个优化入口已合并进 KSpecFlow，后续统一通过 `$kspecflow` 调度。
+
+| 原入口 | 当前职责位置 |
+|---|---|
+| `gpu-kernel-optimization-workflow` | [KSpecFlow 主控](skills/kspecflow/SKILL.md) |
+| `gpu-kernel-platform-porting` | [平台适配](skills/kspecflow/subskills/kernel-platform-adaptation/SKILL.md) |
+| `gpu-kernel-workload-design` | [负载与基线](skills/kspecflow/subskills/kernel-workload-baselines/SKILL.md) |
+| `gpu-kernel-experience` | [经验库](skills/kspecflow/subskills/kernel-experience-library/SKILL.md) |
+| `gpu-kernel-shape-specialization` | [特化优化](skills/kspecflow/subskills/kernel-branch-optimization/SKILL.md) |
+| `gpu-kernel-autotuning` | [参数调优](skills/kspecflow/subskills/kernel-parameter-tuning/SKILL.md) |
+| `gpu-kernel-experiment-execution` | [执行与恢复](skills/kspecflow/subskills/kernel-experiment-execution/SKILL.md) |
+| `gpu-kernel-evaluation` | [集成验收](skills/kspecflow/subskills/kernel-integration-validation/SKILL.md)与[结果分析](skills/kspecflow/subskills/kernel-results-analysis/SKILL.md) |
+
+Grouped GEMM 的结构与任务映射算例迁入[特化分支算例](skills/kspecflow/subskills/kernel-branch-optimization/references/grouped-gemm-case-study.md)，平台证据模板保存在[成本模型资料](skills/gpu-kernel-cost-model/references/platform-record.yaml)中。
+
+## 仓库结构
 
 ```text
-skills/<skill-name>/SKILL.md
+skills/
+  kspecflow/
+    SKILL.md
+    subskills/
+    references/
+    scripts/
+    examples/
+    tests/
+  gpu-resource-scheduling/
+  adtuner-tuning-model/
+  gpu-kernel-cost-model/
+  gpu-kernel-ablation-study/
 ```
 
-`skill-name` 使用小写字母、数字和连字符，并与 `SKILL.md` frontmatter 中的 `name` 一致。脚本、参考资料和输出资产可分别放入该 skill 自己的 `scripts/`、`references/` 和 `assets/` 目录。
-
-### gpu-resource-scheduling
-
-在 CPU 上准备并核验调参、Profile、校准或验收批次。批次就绪后才预约 GPU，遇到占用或冲突时排队等待，设备工作结束后及时释放。按本批预计占卡时间预约，单次上限为一小时。登记数据默认保存到 5090 的 `/data03/liupl`。
-
-主要内容
-
-- `skills/gpu-resource-scheduling/SKILL.md`：预约与排队规则
-- `skills/gpu-resource-scheduling/scripts/gpu_reservation.py`：`run`、`acquire`、`heartbeat`、`release`、`cancel` 和 `status`
-- `skills/gpu-resource-scheduling/references/`：记录格式、恢复和接入规范
+新增 Skill 使用独立目录，名称与 `SKILL.md` 的 `name` 一致。可执行辅助程序、参考手册和平台模板分别置于对应 Skill 内。

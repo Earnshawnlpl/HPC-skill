@@ -1,0 +1,6 @@
+interface:
+  display_name: "核函数实验执行恢复"
+  short_description: "通过本地、SSH 或 Slurm 运行有检查点的编译测量并核对故障恢复"
+  default_prompt: "仅在 $kspecflow 交接任务后执行内部 $kernel-experiment-execution 阶段，派发指定批次并将真实收据返回主控。"
+policy:
+  allow_implicit_invocation: false
