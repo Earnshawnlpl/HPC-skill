@@ -1,6 +1,0 @@
-interface:
-  display_name: "核函数统一入口验收"
-  short_description: "集成结构守卫和后备，核对完整入口最终调参并独立验收全部目标"
-  default_prompt: "仅在 $kspecflow 交接任务后执行内部 $kernel-integration-validation 阶段，将统一入口检查及冻结身份的 A 结果返回主控。"
-policy:
-  allow_implicit_invocation: false

@@ -1,6 +1,0 @@
-interface:
-  display_name: "算子负载与基线"
-  short_description: "固定数学契约、真实结构、独立参考及逐目标调参后的可比基线"
-  default_prompt: "仅在 $kspecflow 交接任务后执行内部 $kernel-workload-baselines 阶段，将契约、负载、参考与基线材料返回主控。"
-policy:
-  allow_implicit_invocation: false

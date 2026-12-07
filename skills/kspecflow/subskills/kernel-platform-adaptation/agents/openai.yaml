@@ -1,6 +1,0 @@
-interface:
-  display_name: "核函数平台适配"
-  short_description: "发现目标编译与执行能力，接通 CPU、CUDA 和 Slurm 加速器"
-  default_prompt: "仅在 $kspecflow 交接任务后执行内部 $kernel-platform-adaptation 阶段，核对平台与通用实现并将证据返回主控。"
-policy:
-  allow_implicit_invocation: false

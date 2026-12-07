@@ -1,6 +1,0 @@
-interface:
-  display_name: "核函数特化分支优化"
-  short_description: "为不规则结构选择算法、修改分支、定义守卫并逐版本实测验证"
-  default_prompt: "仅在 $kspecflow 交接任务后执行内部 $kernel-branch-optimization 阶段，交付候选分支、守卫和参数域并返回主控。"
-policy:
-  allow_implicit_invocation: false

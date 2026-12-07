@@ -1,6 +1,0 @@
-interface:
-  display_name: "核函数实际参数调优"
-  short_description: "执行每个新版本的真实参数搜索、独立复测和统一入口最终选参"
-  default_prompt: "仅在 $kspecflow 交接任务后执行内部 $kernel-parameter-tuning 阶段，将本版本真实搜索及独立复测返回主控。"
-policy:
-  allow_implicit_invocation: false

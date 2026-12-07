@@ -1,6 +1,0 @@
-interface:
-  display_name: "核函数结果与成本"
-  short_description: "汇总逐目标性能、经验消融、跨平台支持和完整优化用量与耗时"
-  default_prompt: "仅在 $kspecflow 交接任务后执行内部 $kernel-results-analysis 阶段，将可追溯的性能、经验与成本报告返回主控。"
-policy:
-  allow_implicit_invocation: false

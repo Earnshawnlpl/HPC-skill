@@ -1,6 +1,0 @@
-{
-  "execution": "local",
-  "backend": "cpu",
-  "environment_policy": "physical",
-  "compiler": "g++"
-}
